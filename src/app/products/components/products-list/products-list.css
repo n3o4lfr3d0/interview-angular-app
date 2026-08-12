@@ -1,0 +1,39 @@
+.products-shell {
+  padding: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.message {
+  font-size: 1rem;
+  color: #333;
+  margin: 0;
+}
+
+.error {
+  color: #b00020;
+}
+
+.product-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: #fff;
+}
+
+.product-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.product-card p {
+  margin: 0.25rem 0;
+}

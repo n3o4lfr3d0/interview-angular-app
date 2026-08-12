@@ -1,0 +1,27 @@
+@if (productsState$ | async; as state) {
+  <section class="products-shell">
+    @if (state.status === 'loading') {
+      <p class="message">Loading products…</p>
+    } @else if (state.status === 'error') {
+      <p class="message error">{{ state.message }}</p>
+    } @else {
+      @if (state.products.length === 0) {
+        <p class="message">No products are available.</p>
+      } @else {
+        <ul class="product-list">
+          @for (product of state.products; track product.id) {
+            <li class="product-card">
+              <h2>{{ product.name }}</h2>
+              <p>Price: {{ product.price | currency:'USD':'symbol' }}</p>
+              <p>Stock: {{ product.stock }}</p>
+            </li>
+          } @empty {
+            <li class="product-card">
+              <p>No products are available.</p>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </section>
+}
