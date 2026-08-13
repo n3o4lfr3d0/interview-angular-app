@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -11,6 +11,12 @@ export class ProductsService {
 
   getProducts(): Observable<Product[]> {
     return this.http.get<Product[]>(this.productsUrl);
+  }
+
+  searchProducts(query: string): Observable<Product[]> {
+    const searchUrl = `${this.productsUrl}/search`;
+    const params = query ? new HttpParams().set('q', query) : new HttpParams();
+    return this.http.get<Product[]>(searchUrl, { params });
   }
 
   createProduct(product: Omit<Product, 'id'>): Observable<Product> {

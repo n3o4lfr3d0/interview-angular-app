@@ -1,3 +1,7 @@
+<div class="products-search">
+  <input type="search" [formControl]="searchControl" placeholder="Search products" />
+</div>
+
 @if (productsState$ | async; as state) {
   <section class="products-shell">
     @if (state.status === 'loading') {
